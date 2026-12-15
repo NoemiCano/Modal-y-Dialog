@@ -1,4 +1,4 @@
-const URL_LIBROS = "https://6ab2551d5b9b60f39d348f42.mockapi.io/libros";
+const URL_LIBROS = "libros.json";
 
 async function get(url) {
     const respuesta = await fetch(url);

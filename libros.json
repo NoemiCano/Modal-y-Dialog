@@ -1,0 +1,58 @@
+[
+  {
+    "titulo": "Cien años de soledad",
+    "autor": "Gabriel García Márquez",
+    "genero": "Realismo mágico",
+    "anioPublicacion": 1967,
+    "estado": "disponible",
+    "id": "1"
+  },
+  {
+    "titulo": "1984",
+    "autor": "George Orwell",
+    "genero": "Distopía",
+    "anioPublicacion": 1949,
+    "estado": "descatalogado",
+    "id": "3"
+  },
+  {
+    "titulo": "La sombra del viento",
+    "autor": "Carlos Ruiz Zafón",
+    "genero": "Ciencia ficción",
+    "anioPublicacion": 2001,
+    "estado": "disponible",
+    "id": "4"
+  },
+  {
+    "titulo": "El Principito",
+    "autor": "Antoine de Saint-Exupéry",
+    "genero": "Fábula",
+    "anioPublicacion": 1943,
+    "estado": "disponible",
+    "id": "5"
+  },
+  {
+    "titulo": "Dune",
+    "autor": "Frank Herbert",
+    "genero": "Ciencia ficción",
+    "anioPublicacion": 1965,
+    "estado": "disponible",
+    "id": "6"
+  },
+  {
+    "titulo": "Crónica de una muerte anunciada",
+    "autor": "Gabriel García Márquez",
+    "genero": "Novela de aventuras",
+    "anioPublicacion": 1981,
+    "estado": "descatalogado",
+    "id": "7"
+  },
+  {
+    "titulo": "El nombre de la rosa",
+    "autor": "Umberto Eco",
+    "genero": "Misterio histórico",
+    "anioPublicacion": 1980,
+    "estado": "disponible",
+    "id": "8"
+  }
+]
