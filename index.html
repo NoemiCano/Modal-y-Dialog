@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Bienvenido a nuestra biblioteca</h1>
+    </header>
+    <form id="addLibro">
+        <h1 class="form__title">Añadir un libro</h1>
+        <label for="name">Titulo:</label>
+        <input placeholder="Titulo del libro" id="name" name="name" type="text" required>
+
+        <label for="autor">Autor:</label>
+        <input placeholder="Autor del libro" id="autor" name="autor" type="text">
+
+        <label for="genero">Genero:</label>
+        <select name="genero" id="genero" required>
+            <option value="" disabled selected>Selecciona el género</option>
+            <option value="Realismo mágico">Realismo mágico</option>
+            <option value="Distopía">Distopía</option>
+            <option value="Ciencia ficción">Ciencia ficción</option>
+            <option value="Novela de aventuras">Novela de aventuras</option>
+            <option value="Misterio histórico">Misterio histórico</option>
+            <option value="Fábula">Fábula</option>
+        </select>
+
+        <label for="anio">Año de publicación: </label>
+        <input placeholder="Ej: 2026" id="anio" name="anio" type="number">
+
+        <label for="estado">Estado:</label>
+        <select name="estado" id="estado" required>
+            <option value="" disabled selected>Selecciona la disponibilidad</option>
+            <option value="disponible">Disponible</option>
+            <option value="descatalogado">Descatalogado</option>
+        </select>
+        <button type="submit" class="crearLibro">Añadir Libro</button>
+    </form>
+    <section id="catalogo-container">
+        <h1>Este es el catálogo de libros</h1>
+        <section id="catalogo"></section>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
