@@ -1,4 +1,4 @@
-const URL_LIBROS = "libros.json";
+const URL_LIBROS = "https://6ab2551d5b9b60f39d348f42.mockapi.io/libros";
 
 async function get(url) {
     const respuesta = await fetch(url);
@@ -31,22 +31,7 @@ async function crearLibro(nuevoLibro) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(nuevoLibro)
     });
-}
-
-async function actualizarLibro(id, modificarLibro) {
-    const respuesta = await fetch(`${URL_LIBROS}/${id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(modificarLibro)
-    });
-    return (respuesta);
-}
-
-async function eliminarLibro(id) {
-    const respuesta = await fetch(`${URL_LIBROS}/${id}`, {
-        method: "DELETE"
-    });
-    return (respuesta);
+    return (respuesta.json());
 }
 
 async function mostrarLibros() {
@@ -94,107 +79,62 @@ async function mostrarLibros() {
             estadoDestatalogado.className = "estadoDestatalogado";
             estadoDestatalogado.textContent = libros[i].estado;
         }
-
-        const contenedorBotones = document.createElement("div");
-        contenedorBotones.className = "tarjeta-botones";
-        tarjeta.appendChild(contenedorBotones);
-
-        const buttonModificar = document.createElement("button");
-        contenedorBotones.appendChild(buttonModificar);
-        buttonModificar.className = "buttonModificar";
-        buttonModificar.textContent = "Modificar";
-
-        const buttonEliminar = document.createElement("button");
-        contenedorBotones.appendChild(buttonEliminar);
-        buttonEliminar.className = "buttonEliminar";
-        buttonEliminar.textContent = "Eliminar";
-
-        buttonModificar.addEventListener("click", () => {
-            const modal = document.getElementById("modalModificar");
-
-            document.getElementById("edit-id").value = libros[i].id;
-            document.getElementById("edit-titulo").value = libros[i].titulo;
-            document.getElementById("edit-autor").value = libros[i].autor;
-            document.getElementById("edit-genero").value = libros[i].genero;
-            document.getElementById("edit-anio").value = libros[i].anioPublicacion;
-            document.getElementById("edit-estado").value = libros[i].estado;
-
-            modal.showModal();
-        });
-
-        buttonEliminar.addEventListener("click", () => {
-            eliminarLibro(libros[i].id);
-            mostrarLibros();
-        });
     }
 }
 
-function crearModal()
-{
-    const dialog = document.createElement("dialog");
-    dialog.id = "modalModificar";
-    dialog.innerHTML = `
-        <form id="formModificar">
-            <h2>Modificar libro</h2>
-            <input type="hidden" id="edit-id">
+mostrarLibros();
 
-            <label for="edit-titulo">Título:</label>
-            <input type="text" id="edit-titulo" name="titulo" required>
+const botonAbrirDialogoModal = document.getElementById("btnAddLibro");
+const botonCerrarDialogo = document.getElementById("btnCerrarDialogo");
+const botonRegistrarLibro = document.getElementById("btnRegistrarLibro");
+const botonCancelar = document.getElementById("btnCancelar");
+const dialogo = document.getElementById("dialogoModal");
+const mensajeModal = document.getElementById("msgModal");
 
-            <label for="edit-autor">Autor:</label>
-            <input type="text" id="edit-autor" name="autor">
+botonAbrirDialogoModal.addEventListener("click", () => {
+    dialogo.showModal();
+})
 
-            <label for="edit-genero">Género:</label>
-            <select id="edit-genero" name="genero" required>
-                <option value="Realismo mágico">Realismo mágico</option>
-                <option value="Distopía">Distopía</option>
-                <option value="Ciencia ficción">Ciencia ficción</option>
-                <option value="Novela de aventuras">Novela de aventuras</option>
-                <option value="Misterio histórico">Misterio histórico</option>
-                <option value="Fábula">Fábula</option>
-            </select>
+botonCerrarDialogo.addEventListener("click", () => {
+    dialogo.close("BtnCerrar");
+})
 
-            <label for="edit-anio">Año de publicación:</label>
-            <input type="number" id="edit-anio" name="anioPublicacion">
+botonRegistrarLibro.addEventListener("click", async () => {
+    if (formulario.checkValidity()) {
+        dialogo.close("BtnAñadir");
+    } else {
+        console.log("Formulario no válido");
+    }
+})
 
-            <label for="edit-estado">Estado:</label>
-            <select id="edit-estado" name="estado" required>
-                <option value="disponible">disponible</option>
-                <option value="descatalogado">descatalogado</option>
-            </select>
+botonCancelar.addEventListener("click", () => {
+    dialogo.close("BtnCancelar");
+})
 
-            <div class="modal-botones">
-                <button type="submit" class="btn-guardar">Guardar cambios</button>
-                <button type="button" id="btnCerrarModal" class="btn-cancelar">Cancelar</button>
-            </div>
-        </form>
-    `;
-    document.body.appendChild(dialog);
-
-    document.getElementById("btnCerrarModal").addEventListener("click", () => {
-        dialog.close();
-    });
-
-    const formModificar = document.getElementById("formModificar");
-    formModificar.addEventListener("submit", async (e) => {
+dialogo.addEventListener("cancel", (e) => {
+    if (!confirm("¿Seguro que deseas abandonar el modal?")) {
         e.preventDefault();
+    }
+});
 
-        const id = document.getElementById("edit-id").value;
-        const libroActualizado = {
-            titulo: document.getElementById("edit-titulo").value,
-            autor: document.getElementById("edit-autor").value,
-            genero: document.getElementById("edit-genero").value,
-            anioPublicacion: Number(document.getElementById("edit-anio").value),
-            estado: document.getElementById("edit-estado").value
-        };
+dialogo.addEventListener("click", (e) => {
+    if (e.target === dialogo) dialogo.close("Backdrop");
+});
 
-        await actualizarLibro(id, libroActualizado);
-        dialog.close();
-        await mostrarLibros();
-    });
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    crearModal();
-    mostrarLibros();
+dialogo.addEventListener("close", () => {
+    if (dialogo.returnValue === "BtnAñadir") {
+        mensajeModal.textContent = "Libro añadido correctamente";
+        mensajeModal.classList.add("msgModal");
+    } else if (dialogo.returnValue === "BtnCancelar") {
+        mensajeModal.textContent = "Has cancelado la operación";
+        mensajeModal.classList.add("msgModal");
+    } else if (dialogo.returnValue === "BtnCerrar") {
+        mensajeModal.textContent = "Has cerrado el modal";
+        mensajeModal.classList.add("msgModal");
+    } else if (dialogo.returnValue === "Backdrop") {
+        mensajeModal.textContent = "Has cerrado el modal al hacer click fuera de él";
+        mensajeModal.classList.add("msgModal");
+    } else {
+        mensajeModal.textContent = "";
+    }
 });
